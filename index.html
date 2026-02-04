@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solar Warehouse Inventory</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">Solar Warehouse Inventory</p>
+        <h1>Track in-warehouse, outbound, and returns</h1>
+        <p class="subhead">
+          Use this app to log inventory movement for solar plant materials. All data
+          is stored locally in your browser.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="exportCsv" class="secondary">Export CSV</button>
+        <button id="resetData" class="danger">Reset Data</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Log a movement</h2>
+        <form id="movementForm" class="form-grid">
+          <label>
+            Item
+            <select id="itemSelect" required></select>
+          </label>
+          <label>
+            Type
+            <select id="movementType" required>
+              <option value="in">In to warehouse</option>
+              <option value="out">Out to site</option>
+              <option value="return">Returned from site</option>
+            </select>
+          </label>
+          <label>
+            Quantity
+            <input id="quantity" type="number" min="1" step="1" required />
+          </label>
+          <label>
+            Site / Location
+            <input id="location" type="text" placeholder="e.g., Plant 2" required />
+          </label>
+          <label>
+            Employee
+            <input id="employee" type="text" placeholder="e.g., Ramesh" required />
+          </label>
+          <label>
+            Date
+            <input id="movementDate" type="date" required />
+          </label>
+          <label class="full">
+            Notes
+            <textarea id="notes" rows="2" placeholder="Optional"></textarea>
+          </label>
+          <button type="submit" class="primary full">Save movement</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Inventory summary</h2>
+          <div class="legend">
+            <span class="pill in">In</span>
+            <span class="pill out">Out</span>
+            <span class="pill return">Returned</span>
+            <span class="pill on-hand">On hand</span>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Category</th>
+                <th>In</th>
+                <th>Out</th>
+                <th>Returned</th>
+                <th>On hand</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Recent movements</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Item</th>
+                <th>Type</th>
+                <th>Qty</th>
+                <th>Site / Location</th>
+                <th>Employee</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="movementTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Tip: This version stores data in the browser. For team access, connect it to a shared
+        database and add logins.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
