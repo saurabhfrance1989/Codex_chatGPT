@@ -1,26 +1,57 @@
-# Solar Warehouse Inventory Tracker
+# Solar Proposal Generator SaaS (EPC Edition)
 
-This is a lightweight, static web app for logging warehouse inventory movements (inbound, outbound, and returns) for solar plant materials. The app stores data locally in the browser and supports CSV export.
+Backend-first implementation for generating branded solar proposals from customer bill and rooftop details.
 
-## Publish on GitHub Pages
+## Architecture (high level)
 
-1. Create a GitHub repository and push this project to the `main` branch.
-2. In GitHub, open **Settings → Pages**.
-3. Under **Build and deployment**, choose:
-   - **Source:** Deploy from a branch
-   - **Branch:** `main`
-   - **Folder:** `/ (root)`
-4. Click **Save**. GitHub will provide a URL like:
-   `https://<your-username>.github.io/<your-repo>/`
+- **Backend:** Node.js + Express REST API with JWT auth, role-based admin APIs, calculation engine, and PDF generation.
+- **Database:** PostgreSQL schema for users, leads, pricing, subsidy slabs, settings, templates, and proposals.
+- **Frontend:** React + Vite app scaffold (can be wired to the APIs).
 
-Once it is live, open the URL on mobile and use **Add to Home Screen** for app-like access.
+## Repository Structure
 
-## Local preview
+- `backend/` Express APIs and business engines
+- `backend/sql/schema.sql` Postgres schema
+- `frontend/` UI scaffold
+- `docs/` architecture, environment, and deployment guides
 
-You can preview locally with:
+## Quick Start
+
+### 1) Backend
 
 ```bash
-python -m http.server 8000
+cd backend
+npm install
+cp .env.example .env
+npm run dev
 ```
 
-Then visit `http://127.0.0.1:8000/index.html`.
+### 2) Database
+
+```bash
+psql "$DATABASE_URL" -f backend/sql/schema.sql
+```
+
+## Core Backend Endpoints
+
+### Auth
+- `POST /api/auth/login`
+
+### Proposal APIs (JWT required)
+- `POST /api/proposals`
+- `GET /api/proposals/:id`
+- `POST /api/proposals/pdf`
+
+### Admin APIs (Admin JWT required)
+- `GET /api/admin/pricing-profiles`
+- `POST /api/admin/pricing-profiles`
+- `GET /api/admin/subsidy-slabs`
+- `POST /api/admin/subsidy-slabs`
+- `GET /api/admin/sizing-formula`
+- `PUT /api/admin/sizing-formula`
+
+## Calculation Notes
+
+- Plant size formula: `monthlyBill ÷ plant_size_formula_factor`.
+- Default formula factor is `120`; can be updated by admin using `app_settings`.
+- Annual generation: `plantSize × 1400`.
